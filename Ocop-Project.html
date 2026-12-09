@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-anchor="industrial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ocop-Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-lg: 20px; --text-xl: 28px; --text-2xl: 44px;
+  --measure: 1120px;
+}
+:root[data-anchor="industrial"] {
+  --font: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 0px;
+  --bg: #0B0C0A; --surface: #121410; --text: #E8EAE4; --muted: #8C9086;
+  --line: #2A2D26; --accent: #00E676; --accent-text: #0B0C0A;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-anchor="industrial"]:not([data-theme="dark"]) {
+    --bg: #F4F4F4; --surface: #FFFFFF; --text: #111111; --muted: #5C5C5C;
+    --line: #CFCFCF; --accent: #00753A; --accent-text: #FFFFFF; color-scheme: light;
+  }
+}
+:root[data-anchor="industrial"][data-theme="light"] {
+  --bg: #F4F4F4; --surface: #FFFFFF; --text: #111111; --muted: #5C5C5C;
+  --line: #CFCFCF; --accent: #00753A; --accent-text: #FFFFFF; color-scheme: light;
+}
+html { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--text-md); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--space-4); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: var(--radius); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--text-xl); font-weight: 600; }
+h2 { font-size: var(--text-lg); font-weight: 600; }
+h3 { font-size: var(--text-md); font-weight: 600; }
+.muted { color: var(--muted); }
+.sm { font-size: var(--text-sm); }
+
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding-top: var(--space-5); padding-bottom: var(--space-5); flex-wrap: wrap; }
+.seg { display: flex; border: 1px solid var(--line); }
+.seg button { min-height: 44px; padding: 0 var(--space-3); background: transparent; border: 0; border-right: 1px solid var(--line); cursor: pointer; font-size: var(--text-sm); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-text); }
+
+nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+nav .wrap { display: flex; overflow-x: auto; }
+nav button { flex: 0 0 auto; min-height: 44px; padding: 0 var(--space-4); background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font-size: var(--text-sm); }
+nav button[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+
+main { padding: var(--space-6) 0 var(--space-8); }
+section[hidden] { display: none; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-5); }
+.note { border: 1px solid var(--line); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); font-size: var(--text-sm); color: var(--muted); }
+.note[hidden] { display: none; }
+
+.btn { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: var(--text-sm); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+.btn:disabled { opacity: .5; cursor: default; }
+.link { background: none; border: 0; padding: var(--space-2); min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: var(--text-sm); }
+
+label.f { display: block; font-size: var(--text-xs); color: var(--muted); margin-bottom: var(--space-1); }
+input[type=text], input[type=number], textarea, select { width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); background: var(--surface); }
+textarea { min-height: 160px; resize: vertical; }
+.empty { border: 1px dashed var(--line); padding: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+
+/* galleries */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
+.card { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
+.card img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; background: var(--bg); border-bottom: 1px solid var(--line); cursor: zoom-in; }
+.card .body { padding: var(--space-3); display: grid; gap: var(--space-2); }
+.add { border: 1px solid var(--line); padding: var(--space-4); margin-bottom: var(--space-5); display: grid; gap: var(--space-3); grid-template-columns: 1fr auto; align-items: end; }
+.add[hidden] { display: none; }
+#lightbox { position: fixed; inset: 0; background: var(--bg); z-index: 10; display: flex; flex-direction: column; padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); gap: var(--space-3); }
+#lightbox[hidden] { display: none; }
+#lightbox img { flex: 1; min-height: 0; object-fit: contain; width: 100%; }
+#lightbox .btn { align-self: flex-end; }
+
+.mframe { display: block; width: 100%; height: 680px; border: 1px solid var(--line); background: var(--surface); }
+@media (max-width: 720px) { .mframe { height: 560px; } }
+/* mechanism */
+.mech { display: grid; grid-template-columns: 320px 1fr; gap: var(--space-5); align-items: start; }
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.chip { min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: var(--text-sm); }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.group-title { font-size: var(--text-xs); color: var(--muted); padding: var(--space-3) 0 var(--space-1); }
+.pbtn { display: block; width: 100%; text-align: left; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-left-width: 4px; background: var(--surface); cursor: pointer; margin-bottom: var(--space-2); }
+.pbtn[aria-current="true"] { border-color: var(--accent); }
+.detail { border: 1px solid var(--line); background: var(--surface); padding: var(--space-5); display: grid; gap: var(--space-4); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+/* prices */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: var(--text-xs); font-weight: 400; color: var(--muted); padding: var(--space-2); border-bottom: 1px solid var(--line); }
+th.r, td.r { text-align: right; }
+td { padding: var(--space-1) var(--space-1); border-bottom: 1px solid var(--line); vertical-align: middle; }
+td input { border-color: transparent; background: transparent; }
+td input:hover, td input:focus { border-color: var(--line); background: var(--surface); }
+td input.r { text-align: right; }
+tfoot td { font-weight: 600; padding: var(--space-3) var(--space-2); }
+
+@media (max-width: 720px) {
+  .mech { grid-template-columns: 1fr; }
+  .row2, .add { grid-template-columns: 1fr; }
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--line); padding: var(--space-3) 0; }
+  td { border: 0; display: grid; grid-template-columns: 96px 1fr; align-items: center; }
+  td::before { content: attr(data-l); font-size: var(--text-xs); color: var(--muted); padding-left: var(--space-2); }
+  td input, td input.r { text-align: left; border-color: var(--line); }
+  td.act, tfoot td { display: block; }
+  tfoot td::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Ocop-Project</h1>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="system" aria-pressed="true">System</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Project groups">
+  <div class="wrap" role="tablist">
+    <button type="button" role="tab" data-tab="preview">Preview design</button>
+    <button type="button" role="tab" data-tab="circuit">Circuit design</button>
+    <button type="button" role="tab" data-tab="models">Models</button>
+    <button type="button" role="tab" data-tab="mechanism">Mechanism</button>
+    <button type="button" role="tab" data-tab="prices">Price list</button>
+  </div>
+</nav>
+<main class="wrap">
+  <div class="note" id="ro" hidden>Sign in to edit. The lists below are read-only.</div>
+  <div class="note" id="err" hidden></div>
+
+  <section id="preview" hidden></section>
+  <section id="circuit" hidden></section>
+
+  <section id="models" hidden>
+    <div class="head"><h2>Models</h2><a id="morig" class="sm" target="_blank" rel="noopener">Open original</a></div>
+    <div class="filters" id="mfilters" role="group" aria-label="Choose model"></div>
+    <iframe id="mframe" class="mframe" title="Model viewer" sandbox="allow-scripts"></iframe>
+  </section>
+
+  <section id="mechanism" hidden>
+    <div class="head">
+      <h2>Mechanism</h2>
+      <button class="btn primary" type="button" id="addPart">Add part</button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+    <div class="mech">
+      <div id="plist"></div>
+      <div id="pdetail"></div>
+    </div>
+  </section>
+
+  <section id="prices" hidden>
+    <div class="head">
+      <h2>Price list</h2>
+      <button class="btn primary" type="button" id="addPrice">Add row</button>
+    </div>
+    <div id="ptable"></div>
+  </section>
+</main>
+<div id="lightbox" hidden><button class="btn" type="button" id="lbClose">Close</button><img alt=""></div>
+
+<script type="application/json" id="models-data">{"collar": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\u003ctitle>Belt-Driven Collar on V-Groove Rails\u003c/title>\n\u003cstyle>\n:root{--bg:#f6f5f1;--fg:#1d1d1b;--mut:#66645d;--card:#fff;--line:#d9d6cc;--acc:#c2410c;--blue:#1d5fa8;--steel:#8b929a;\nbox-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#14161a;--fg:#ecebe6;--mut:#9a9890;--card:#1d2026;--line:#33373f;--acc:#fb923c;--blue:#6aa9ee;--steel:#6d7580}}\n:root[data-theme=\"dark\"]{--bg:#14161a;--fg:#ecebe6;--mut:#9a9890;--card:#1d2026;--line:#33373f;--acc:#fb923c;--blue:#6aa9ee;--steel:#6d7580}\n*{box-sizing:border-box}\nhtml{color-scheme:light dark}\n:root[data-theme=\"light\"]{color-scheme:light}:root[data-theme=\"dark\"]{color-scheme:dark}\nbody{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,\"Times New Roman\",Tahoma,\"Noto Sans Thai\",Thonburi,sans-serif}\nmain{max-width:720px;margin:0 auto;padding:16px 20px 48px}\n.bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:18px}\n.bar button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:6px 12px;font-size:14px}\n.bar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}\n.tag{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}\nh1{font-size:clamp(26px,7vw,40px);line-height:1.2;margin:10px 0 12px}\nh2{font-size:21px;margin:36px 0 8px}\np{margin:0 0 12px}.lead{color:var(--mut);font-size:18px}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0}\nsvg{width:100%;height:auto;display:block;max-width:100%}\n.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:14px ui-monospace,Menlo,monospace,Tahoma;color:var(--mut);margin-top:8px}\ninput[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}\nbutton{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}\nol{padding-left:20px}li{margin-bottom:10px}\n.parts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}\n.parts div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:15px}\n.parts b{display:block;font-family:ui-monospace,Menlo,monospace,Tahoma;font-size:13px;color:var(--blue)}\n.note{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding-left:12px}\n@keyframes spin{to{transform:rotate(360deg)}}\n#collar,#belt{transform-origin:200px 200px;animation:spin 6s linear infinite}\n.brg{animation:spin 2.4s linear infinite reverse}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cmain>\n\u003cdiv class=\"bar\">\n\u003cbutton id=\"en\" type=\"button\">EN\u003c/button>\n\u003cbutton id=\"th\" type=\"button\">\u0e44\u0e17\u0e22\u003c/button>\n\u003cbutton id=\"thm\" type=\"button\">\u003c/button>\n\u003c/div>\n\n\u003cdiv class=\"tag\" data-k=\"tag\">\u003c/div>\n\u003ch1 data-k=\"h1\">\u003c/h1>\n\u003cp class=\"lead\" data-k=\"lead\">\u003c/p>\n\n\u003cdiv class=\"card\">\n\u003csvg viewBox=\"0 0 400 400\" role=\"img\">\n\u003ccircle cx=\"200\" cy=\"200\" r=\"150\" fill=\"none\" stroke=\"var(--line)\" stroke-dasharray=\"2 6\"/>\n\u003cg id=\"belt\">\u003ccircle cx=\"200\" cy=\"200\" r=\"118\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"10\" stroke-dasharray=\"4 4\" opacity=\".9\"/>\u003c/g>\n\u003cg id=\"collar\">\n\u003ccircle cx=\"200\" cy=\"200\" r=\"108\" fill=\"var(--card)\" stroke=\"var(--fg)\" stroke-width=\"3\"/>\n\u003ccircle cx=\"200\" cy=\"200\" r=\"70\" fill=\"var(--bg)\" stroke=\"var(--fg)\" stroke-width=\"3\"/>\n\u003cline x1=\"200\" y1=\"92\" x2=\"200\" y2=\"130\" stroke=\"var(--blue)\" stroke-width=\"4\"/>\n\u003c/g>\n\u003ccircle cx=\"200\" cy=\"52\" r=\"18\" fill=\"var(--steel)\" stroke=\"var(--fg)\" stroke-width=\"2\"/>\n\u003ccircle cx=\"200\" cy=\"52\" r=\"5\" fill=\"var(--bg)\"/>\n\u003cg class=\"brg\" style=\"transform-origin:200px 52px\">\u003cline x1=\"200\" y1=\"40\" x2=\"200\" y2=\"64\" stroke=\"var(--bg)\" stroke-width=\"2\"/>\u003c/g>\n\u003ccircle cx=\"327\" cy=\"273\" r=\"18\" fill=\"var(--steel)\" stroke=\"var(--fg)\" stroke-width=\"2\"/>\n\u003ccircle cx=\"327\" cy=\"273\" r=\"5\" fill=\"var(--bg)\"/>\n\u003ccircle cx=\"73\" cy=\"273\" r=\"18\" fill=\"var(--steel)\" stroke=\"var(--fg)\" stroke-width=\"2\"/>\n\u003ccircle cx=\"73\" cy=\"273\" r=\"5\" fill=\"var(--bg)\"/>\n\u003ctext data-k=\"svBore\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-family=\"ui-monospace,Tahoma,sans-serif\" font-size=\"12\" fill=\"var(--mut)\">\u003c/text>\n\u003ctext data-k=\"svBrg\" x=\"200\" y=\"26\" text-anchor=\"middle\" font-family=\"ui-monospace,Tahoma,sans-serif\" font-size=\"11\" fill=\"var(--mut)\">\u003c/text>\n\u003ctext data-k=\"svBelt\" x=\"200\" y=\"385\" text-anchor=\"middle\" font-family=\"ui-monospace,Tahoma,sans-serif\" font-size=\"11\" fill=\"var(--acc)\">\u003c/text>\n\u003c/svg>\n\u003cdiv class=\"ctl\">\n\u003cbutton id=\"pp\" type=\"button\">\u003c/button>\n\u003clabel for=\"sp\" data-k=\"speed\">\u003c/label>\n\u003cinput id=\"sp\" type=\"range\" min=\"1\" max=\"10\" value=\"4\">\n\u003c/div>\n\u003cp class=\"note\" style=\"margin-top:10px\" data-k=\"schem\">\u003c/p>\n\u003c/div>\n\n\u003ch2 data-k=\"hParts\">\u003c/h2>\n\u003cdiv class=\"parts\">\n\u003cdiv>\u003cb data-k=\"p1t\">\u003c/b>\u003cspan data-k=\"p1\">\u003c/span>\u003c/div>\n\u003cdiv>\u003cb data-k=\"p2t\">\u003c/b>\u003cspan data-k=\"p2\">\u003c/span>\u003c/div>\n\u003cdiv>\u003cb data-k=\"p3t\">\u003c/b>\u003cspan data-k=\"p3\">\u003c/span>\u003c/div>\n\u003cdiv>\u003cb data-k=\"p4t\">\u003c/b>\u003cspan data-k=\"p4\">\u003c/span>\u003c/div>\n\u003c/div>\n\n\u003ch2 data-k=\"hHow\">\u003c/h2>\n\u003col>\n\u003cli data-k=\"s1\" data-h>\u003c/li>\n\u003cli data-k=\"s2\" data-h>\u003c/li>\n\u003cli data-k=\"s3\" data-h>\u003c/li>\n\u003cli data-k=\"s4\" data-h>\u003c/li>\n\u003c/ol>\n\n\u003ch2 data-k=\"hWhy\">\u003c/h2>\n\u003cp data-k=\"why\">\u003c/p>\n\u003cp class=\"note\" data-k=\"dim\">\u003c/p>\n\u003c/main>\n\u003cscript>\n(function(){\nvar T={\nen:{tag:\"Mechanism breakdown\",h1:\"A belt-driven collar riding on V-groove rails\",\nlead:\"One hollow part is guided by two V-groove bearings, driven by a GT2 timing belt, and carries a slanted hollow section below it.\",\nsvBore:\"hollow bore\",svBrg:\"V-groove bearing\",svBelt:\"GT2 belt (orange) wraps the collar\",\nspeed:\"Speed\",pause:\"Pause\",play:\"Play\",schem:\"Schematic top view. Bearing positions are illustrative, not to scale.\",\nhParts:\"The parts\",\np1t:\"COLLAR\",p1:\"One whole part: a hollow cylinder on top, a slanted hollow cylinder below.\",\np2t:\"TWO RAILS\",p2:\"Ring-shaped ridges on the collar that the V-groove bearings roll along.\",\np3t:\"GT2 GROOVE\",p3:\"A toothed band on the collar surface where the timing belt engages.\",\np4t:\"V-GROOVE BEARINGS\",p4:\"Wheels with a V-shaped profile that grip the rails and hold the collar in place.\",\nhHow:\"How it works\",\ns1:\"\u003cb>The motor turns the belt.\u003c/b> A small pulley pulls the GT2 belt, whose teeth mesh with the belt groove on the collar.\",\ns2:\"\u003cb>The collar rotates.\u003c/b> Because the belt engages teeth, there is no slip, so the rotation angle is precise and repeatable.\",\ns3:\"\u003cb>The bearings guide it.\u003c/b> The V-groove wheels press against the two rails, locking the collar in position radially and axially while it spins freely.\",\ns4:\"\u003cb>The slanted section follows.\u003c/b> The lower slanted hollow cylinder rotates with the collar, so its tilted opening sweeps around the axis.\",\nhWhy:\"Why this design\",\nwhy:\"V-groove bearings on rails give a stiff, low-friction guide without a large central shaft, so the hollow bore stays open for cables, tubes, or a payload. A timing belt adds quiet, backlash-free drive at low cost.\",\ndim:\"Dimensions are intentionally omitted here. Add your own measurements from the dimensioned drawings if you want a spec section.\",\nlight:\"Light\",dark:\"Dark\"},\nth:{tag:\"\u0e23\u0e32\u0e22\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e01\u0e25\u0e44\u0e01\",h1:\"\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\u0e02\u0e31\u0e1a\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e14\u0e49\u0e27\u0e22\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19 \u0e27\u0e34\u0e48\u0e07\u0e1a\u0e19\u0e23\u0e32\u0e07\u0e23\u0e48\u0e2d\u0e07\u0e23\u0e39\u0e1b\u0e15\u0e31\u0e27 V\",\nlead:\"\u0e0a\u0e34\u0e49\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e01\u0e25\u0e27\u0e07\u0e0a\u0e34\u0e49\u0e19\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e19\u0e33\u0e17\u0e32\u0e07\u0e14\u0e49\u0e27\u0e22\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e23\u0e48\u0e2d\u0e07 V \u0e2a\u0e2d\u0e07\u0e15\u0e31\u0e27 \u0e02\u0e31\u0e1a\u0e14\u0e49\u0e27\u0e22\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\u0e44\u0e17\u0e21\u0e4c\u0e21\u0e34\u0e07 GT2 \u0e41\u0e25\u0e30\u0e21\u0e35\u0e2a\u0e48\u0e27\u0e19\u0e17\u0e23\u0e07\u0e01\u0e23\u0e30\u0e1a\u0e2d\u0e01\u0e01\u0e25\u0e27\u0e07\u0e40\u0e2d\u0e35\u0e22\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\",\nsvBore:\"\u0e23\u0e39\u0e01\u0e25\u0e27\u0e07\",svBrg:\"\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e23\u0e48\u0e2d\u0e07 V\",svBelt:\"\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19 GT2 (\u0e2a\u0e35\u0e2a\u0e49\u0e21) \u0e1e\u0e31\u0e19\u0e23\u0e2d\u0e1a\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\",\nspeed:\"\u0e04\u0e27\u0e32\u0e21\u0e40\u0e23\u0e47\u0e27\",pause:\"\u0e2b\u0e22\u0e38\u0e14\",play:\"\u0e40\u0e25\u0e48\u0e19\",schem:\"\u0e20\u0e32\u0e1e\u0e23\u0e48\u0e32\u0e07\u0e21\u0e38\u0e21\u0e21\u0e2d\u0e07\u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07 \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e2a\u0e31\u0e14\u0e2a\u0e48\u0e27\u0e19\u0e08\u0e23\u0e34\u0e07\",\nhParts:\"\u0e0a\u0e34\u0e49\u0e19\u0e2a\u0e48\u0e27\u0e19\",\np1t:\"\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\",p1:\"\u0e0a\u0e34\u0e49\u0e19\u0e07\u0e32\u0e19\u0e0a\u0e34\u0e49\u0e19\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e17\u0e23\u0e07\u0e01\u0e23\u0e30\u0e1a\u0e2d\u0e01\u0e01\u0e25\u0e27\u0e07 \u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e17\u0e23\u0e07\u0e01\u0e23\u0e30\u0e1a\u0e2d\u0e01\u0e01\u0e25\u0e27\u0e07\u0e40\u0e2d\u0e35\u0e22\u0e07\",\np2t:\"\u0e23\u0e32\u0e07\u0e2a\u0e2d\u0e07\u0e40\u0e2a\u0e49\u0e19\",p2:\"\u0e2a\u0e31\u0e19\u0e19\u0e39\u0e19\u0e23\u0e39\u0e1b\u0e27\u0e07\u0e41\u0e2b\u0e27\u0e19\u0e1a\u0e19\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21 \u0e17\u0e35\u0e48\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e23\u0e48\u0e2d\u0e07 V \u0e01\u0e25\u0e34\u0e49\u0e07\u0e44\u0e1b\u0e15\u0e32\u0e21\",\np3t:\"\u0e23\u0e48\u0e2d\u0e07\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19 GT2\",p3:\"\u0e41\u0e16\u0e1a\u0e1f\u0e31\u0e19\u0e1a\u0e19\u0e1c\u0e34\u0e27\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\u0e17\u0e35\u0e48\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\u0e44\u0e17\u0e21\u0e4c\u0e21\u0e34\u0e07\u0e02\u0e1a\u0e40\u0e02\u0e49\u0e32\",\np4t:\"\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e23\u0e48\u0e2d\u0e07 V\",p4:\"\u0e25\u0e49\u0e2d\u0e17\u0e35\u0e48\u0e21\u0e35\u0e42\u0e1b\u0e23\u0e44\u0e1f\u0e25\u0e4c\u0e23\u0e39\u0e1b\u0e15\u0e31\u0e27 V \u0e08\u0e31\u0e1a\u0e23\u0e32\u0e07\u0e44\u0e27\u0e49\u0e41\u0e25\u0e30\u0e22\u0e36\u0e14\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\u0e43\u0e2b\u0e49\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\",\nhHow:\"\u0e2b\u0e25\u0e31\u0e01\u0e01\u0e32\u0e23\u0e17\u0e33\u0e07\u0e32\u0e19\",\ns1:\"\u003cb>\u0e21\u0e2d\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e2b\u0e21\u0e38\u0e19\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\u003c/b> \u0e1e\u0e39\u0e25\u0e40\u0e25\u0e22\u0e4c\u0e02\u0e19\u0e32\u0e14\u0e40\u0e25\u0e47\u0e01\u0e14\u0e36\u0e07\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19 GT2 \u0e0b\u0e36\u0e48\u0e07\u0e1f\u0e31\u0e19\u0e02\u0e2d\u0e07\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\u0e02\u0e1a\u0e01\u0e31\u0e1a\u0e23\u0e48\u0e2d\u0e07\u0e1a\u0e19\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\",\ns2:\"\u003cb>\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\u0e2b\u0e21\u0e38\u0e19\u003c/b> \u0e40\u0e1e\u0e23\u0e32\u0e30\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\u0e02\u0e1a\u0e01\u0e31\u0e19\u0e14\u0e49\u0e27\u0e22\u0e1f\u0e31\u0e19 \u0e08\u0e36\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e25\u0e37\u0e48\u0e19\u0e44\u0e16\u0e25 \u0e21\u0e38\u0e21\u0e01\u0e32\u0e23\u0e2b\u0e21\u0e38\u0e19\u0e08\u0e36\u0e07\u0e41\u0e21\u0e48\u0e19\u0e22\u0e33\u0e41\u0e25\u0e30\u0e17\u0e33\u0e0b\u0e49\u0e33\u0e44\u0e14\u0e49\",\ns3:\"\u003cb>\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e19\u0e33\u0e17\u0e32\u0e07\u003c/b> \u0e25\u0e49\u0e2d\u0e23\u0e48\u0e2d\u0e07 V \u0e01\u0e14\u0e01\u0e31\u0e1a\u0e23\u0e32\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2a\u0e2d\u0e07 \u0e25\u0e47\u0e2d\u0e01\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21\u0e44\u0e27\u0e49\u0e17\u0e31\u0e49\u0e07\u0e43\u0e19\u0e41\u0e19\u0e27\u0e23\u0e31\u0e28\u0e21\u0e35\u0e41\u0e25\u0e30\u0e41\u0e19\u0e27\u0e41\u0e01\u0e19 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e22\u0e31\u0e07\u0e2b\u0e21\u0e38\u0e19\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e2d\u0e34\u0e2a\u0e23\u0e30\",\ns4:\"\u003cb>\u0e2a\u0e48\u0e27\u0e19\u0e40\u0e2d\u0e35\u0e22\u0e07\u0e2b\u0e21\u0e38\u0e19\u0e15\u0e32\u0e21\u003c/b> \u0e17\u0e23\u0e07\u0e01\u0e23\u0e30\u0e1a\u0e2d\u0e01\u0e01\u0e25\u0e27\u0e07\u0e40\u0e2d\u0e35\u0e22\u0e07\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\u0e2b\u0e21\u0e38\u0e19\u0e44\u0e1b\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e1b\u0e25\u0e2d\u0e01\u0e2a\u0e27\u0e21 \u0e17\u0e33\u0e43\u0e2b\u0e49\u0e0a\u0e48\u0e2d\u0e07\u0e40\u0e1b\u0e34\u0e14\u0e17\u0e35\u0e48\u0e40\u0e2d\u0e35\u0e22\u0e07\u0e01\u0e27\u0e32\u0e14\u0e23\u0e2d\u0e1a\u0e41\u0e01\u0e19\",\nhWhy:\"\u0e17\u0e33\u0e44\u0e21\u0e08\u0e36\u0e07\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e41\u0e1a\u0e1a\u0e19\u0e35\u0e49\",\nwhy:\"\u0e25\u0e39\u0e01\u0e1b\u0e37\u0e19\u0e23\u0e48\u0e2d\u0e07 V \u0e1a\u0e19\u0e23\u0e32\u0e07 \u0e43\u0e2b\u0e49\u0e01\u0e32\u0e23\u0e19\u0e33\u0e17\u0e32\u0e07\u0e17\u0e35\u0e48\u0e41\u0e02\u0e47\u0e07\u0e41\u0e23\u0e07\u0e41\u0e25\u0e30\u0e40\u0e2a\u0e35\u0e22\u0e14\u0e17\u0e32\u0e19\u0e15\u0e48\u0e33\u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e40\u0e1e\u0e25\u0e32\u0e01\u0e25\u0e32\u0e07\u0e02\u0e19\u0e32\u0e14\u0e43\u0e2b\u0e0d\u0e48 \u0e23\u0e39\u0e01\u0e25\u0e27\u0e07\u0e08\u0e36\u0e07\u0e40\u0e1b\u0e34\u0e14\u0e42\u0e25\u0e48\u0e07\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e2a\u0e32\u0e22\u0e40\u0e04\u0e40\u0e1a\u0e34\u0e25 \u0e17\u0e48\u0e2d \u0e2b\u0e23\u0e37\u0e2d\u0e0a\u0e34\u0e49\u0e19\u0e07\u0e32\u0e19 \u0e2a\u0e48\u0e27\u0e19\u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\u0e44\u0e17\u0e21\u0e4c\u0e21\u0e34\u0e07\u0e0a\u0e48\u0e27\u0e22\u0e43\u0e2b\u0e49\u0e02\u0e31\u0e1a\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e40\u0e07\u0e35\u0e22\u0e1a \u0e44\u0e21\u0e48\u0e21\u0e35\u0e41\u0e1a\u0e47\u0e01\u0e41\u0e25\u0e0a \u0e41\u0e25\u0e30\u0e15\u0e49\u0e19\u0e17\u0e38\u0e19\u0e15\u0e48\u0e33\",\ndim:\"\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e43\u0e2a\u0e48\u0e02\u0e19\u0e32\u0e14\u0e44\u0e27\u0e49\u0e42\u0e14\u0e22\u0e15\u0e31\u0e49\u0e07\u0e43\u0e08 \u0e2b\u0e32\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e2a\u0e40\u0e1b\u0e01 \u0e43\u0e2b\u0e49\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e04\u0e48\u0e32\u0e17\u0e35\u0e48\u0e27\u0e31\u0e14\u0e44\u0e14\u0e49\u0e08\u0e32\u0e01\u0e41\u0e1a\u0e1a\u0e17\u0e35\u0e48\u0e23\u0e30\u0e1a\u0e38\u0e02\u0e19\u0e32\u0e14\",\nlight:\"\u0e2a\u0e27\u0e48\u0e32\u0e07\",dark:\"\u0e21\u0e37\u0e14\"}\n};\nvar lang=\"en\",theme=null,paused=false;\nvar root=document.documentElement;\nvar $=function(i){return document.getElementById(i)};\ntry{lang=localStorage.getItem(\"lang\")||\"en\";theme=localStorage.getItem(\"theme\")}catch(e){}\nif(!T[lang])lang=\"en\";\nfunction isDark(){return theme?theme===\"dark\":window.matchMedia(\"(prefers-color-scheme: dark)\").matches}\nfunction render(){\nvar t=T[lang];\nroot.lang=lang;\ndocument.querySelectorAll(\"[data-k]\").forEach(function(e){\nvar v=t[e.getAttribute(\"data-k\")];\nif(e.hasAttribute(\"data-h\"))e.innerHTML=v;else e.textContent=v;\n});\n$(\"pp\").textContent=paused?t.play:t.pause;\n$(\"en\").className=lang===\"en\"?\"on\":\"\";\n$(\"th\").className=lang===\"th\"?\"on\":\"\";\nif(theme)root.setAttribute(\"data-theme\",theme);else root.removeAttribute(\"data-theme\");\n$(\"thm\").textContent=(isDark()?\"\\u263E \":\"\\u2600 \")+(isDark()?t.dark:t.light);\nanim();\n}\nfunction anim(){\nvar d=(12-$(\"sp\").value)*1.2;\ndocument.querySelectorAll(\"#collar,#belt,.brg\").forEach(function(e){\ne.style.animationDuration=(d*(e.classList.contains(\"brg\")?0.4:1))+\"s\";\ne.style.animationPlayState=paused?\"paused\":\"running\";\n});\n}\nfunction save(k,v){try{localStorage.setItem(k,v)}catch(e){}}\n$(\"en\").onclick=function(){lang=\"en\";save(\"lang\",lang);render()};\n$(\"th\").onclick=function(){lang=\"th\";save(\"lang\",lang);render()};\n$(\"thm\").onclick=function(){theme=isDark()?\"light\":\"dark\";save(\"theme\",theme);render()};\n$(\"pp\").onclick=function(){paused=!paused;render()};\n$(\"sp\").oninput=anim;\nrender();\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n", "ring": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\u003ctitle>GT2 drive ring overview\u003c/title>\n\u003cstyle>\n:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#c9c7bf;--card:#f4f3ee;--teal:#0F6E56;--tealbg:#E1F5EE;--amb:#BA7517;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#1c1c1a;--fg:#eceae3;--mut:#a3a199;--line:#55534d;--card:#2a2a27;--teal:#5DCAA5;--tealbg:#085041;--amb:#EF9F27;color-scheme:dark}}\n:root[data-theme=\"dark\"]{--bg:#1c1c1a;--fg:#eceae3;--mut:#a3a199;--line:#55534d;--card:#2a2a27;--teal:#5DCAA5;--tealbg:#085041;--amb:#EF9F27;color-scheme:dark}\nhtml{scroll-padding-top:env(safe-area-inset-top,0px)}\nbody{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nmain{max-width:640px;margin:0 auto;padding:20px 16px 48px}\nh1{font-size:22px;font-weight:500;margin:0 0 4px}h2{font-size:18px;font-weight:500;margin:32px 0 8px}\np{margin:8px 0}.mut{color:var(--mut);font-size:14px}\nsvg{width:100%;height:auto;display:block;background:var(--card);border-radius:12px}\nsvg text{fill:var(--fg);font:12px system-ui,sans-serif}svg .m{fill:var(--mut)}\n.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}\nth,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mut)}\n.k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}\n.k div{background:var(--card);border-radius:8px;padding:8px 10px;font-size:14px}.k b{display:block;font-size:18px;font-weight:500}\ninput[type=range]{width:100%}\nul{padding-left:20px;margin:8px 0}\n\u003c/style>\u003c/head>\u003cbody>\u003cmain>\n\u003ch1>GT2 drive ring\u003c/h1>\n\u003cp class=\"mut\">A servo pulley drives a closed GT2 belt. The belt turns the big ring, and the ring\u2019s outer surface is the large pulley.\u003c/p>\n\n\u003ch2>1. How it drives\u003c/h2>\n\u003csvg id=\"top\" viewBox=\"0 0 360 290\" role=\"img\" aria-label=\"Top view of the belt running around the big ring and the small servo pulley\">\u003c/svg>\n\u003cp class=\"mut\">Ring and servo pulley are drawn to scale. Belt-contact teeth are drawn on both. Move the slider to change the centre distance.\u003c/p>\n\u003cinput type=\"range\" id=\"d\" min=\"90\" max=\"180\" step=\"1\" value=\"105\" aria-label=\"Centre distance in millimetres\">\n\u003cdiv class=\"k\">\n\u003cdiv>Centre distance\u003cb id=\"o1\">\u003c/b>\u003c/div>\u003cdiv>Belt length\u003cb id=\"o2\">\u003c/b>\u003c/div>\n\u003cdiv>Belt teeth (2 mm pitch)\u003cb id=\"o3\">\u003c/b>\u003c/div>\u003cdiv>Wrap on ring\u003cb id=\"o4\">\u003c/b>\u003c/div>\n\u003cdiv>Ring teeth in mesh\u003cb id=\"o5\">\u003c/b>\u003c/div>\u003cdiv>Pulley teeth in mesh\u003cb id=\"o6\">\u003c/b>\u003c/div>\n\u003c/div>\n\u003cp class=\"mut\">Gear ratio is 221 / 36 = 6.14 to 1. A 180\u00b0 servo turns the ring about 29\u00b0. Six or more pulley teeth in mesh is a healthy minimum. Real belts come in set lengths, so pick the nearest one and adjust the motor position to suit.\u003c/p>\n\n\u003ch2>2. One groove, in detail\u003c/h2>\n\u003csvg viewBox=\"0 0 380 235\" role=\"img\" aria-label=\"Groove profile with the belt tooth seated and all dimensions\">\n\u003cdefs>\u003cmarker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"var(--mut)\" stroke-width=\"1.5\"/>\u003c/marker>\u003c/defs>\n\u003crect x=\"67\" y=\"43.3\" width=\"216\" height=\"130\" fill=\"var(--tealbg)\" stroke=\"var(--teal)\" stroke-width=\".5\"/>\n\u003cpath d=\"M67,205 L67,100 L103,100 A13.5 13.5 0 0 1 116.14 110.39 A90 90 0 0 0 139.18 152.38 A49.95 49.95 0 0 0 210.82 152.38 A90 90 0 0 0 233.86 110.39 A13.5 13.5 0 0 1 247 100 L283,100 L283,205 Z\" fill=\"var(--card)\" stroke=\"var(--fg)\" stroke-width=\"1\"/>\n\u003cline x1=\"67\" y1=\"77.14\" x2=\"283\" y2=\"77.14\" stroke=\"var(--amb)\" stroke-dasharray=\"4 3\"/>\n\u003cg stroke=\"var(--mut)\" stroke-width=\".6\" fill=\"none\">\u003cline x1=\"175\" y1=\"43.3\" x2=\"175\" y2=\"167.5\" stroke-dasharray=\"3 3\"/>\u003cline x1=\"85\" y1=\"22\" x2=\"85\" y2=\"38\"/>\u003cline x1=\"265\" y1=\"22\" x2=\"265\" y2=\"38\"/>\u003cline x1=\"50\" y1=\"43.3\" x2=\"67\" y2=\"43.3\"/>\u003cline x1=\"50\" y1=\"100\" x2=\"67\" y2=\"100\"/>\u003cline x1=\"50\" y1=\"167.5\" x2=\"158\" y2=\"167.5\"/>\u003cline x1=\"283\" y1=\"77.14\" x2=\"298\" y2=\"77.14\"/>\u003cline x1=\"283\" y1=\"100\" x2=\"298\" y2=\"100\"/>\n\u003cline x1=\"87\" y1=\"28\" x2=\"263\" y2=\"28\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/>\u003cline x1=\"50\" y1=\"45\" x2=\"50\" y2=\"98\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/>\u003cline x1=\"50\" y1=\"102\" x2=\"50\" y2=\"165.5\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/>\u003cline x1=\"294\" y1=\"78.5\" x2=\"294\" y2=\"98.6\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/>\n\u003cline x1=\"275\" y1=\"102\" x2=\"296\" y2=\"118\" stroke-dasharray=\"2 2\"/>\u003cline x1=\"241\" y1=\"105\" x2=\"296\" y2=\"136\" stroke-dasharray=\"2 2\"/>\u003cline x1=\"225\" y1=\"133\" x2=\"296\" y2=\"154\" stroke-dasharray=\"2 2\"/>\u003cline x1=\"204\" y1=\"158.5\" x2=\"296\" y2=\"172\" stroke-dasharray=\"2 2\"/>\u003c/g>\n\u003ctext x=\"175\" y=\"13\" text-anchor=\"middle\">2.00 pitch\u003c/text>\u003ctext x=\"8\" y=\"72\">i 0.63\u003c/text>\u003ctext x=\"8\" y=\"134\">h 0.75\u003c/text>\u003ctext x=\"302\" y=\"89\">PLD 0.254\u003c/text>\n\u003ctext x=\"300\" y=\"118\">b 0.40\u003c/text>\u003ctext x=\"300\" y=\"136\">R1 0.15\u003c/text>\u003ctext x=\"300\" y=\"154\">R2 1.00\u003c/text>\u003ctext x=\"300\" y=\"172\">R3 0.555\u003c/text>\n\u003ctext class=\"m\" x=\"110\" y=\"62\" text-anchor=\"middle\">belt\u003c/text>\u003ctext class=\"m\" x=\"175\" y=\"190\" text-anchor=\"middle\">ring\u003c/text>\n\u003c/svg>\n\u003cp class=\"mut\">The belt tooth sits in the groove, and the flat belt land rests on the ring\u2019s tooth tips. The dashed amber line is the belt\u2019s pitch line (the cord).\u003c/p>\n\n\u003ch2>3. Dimensions\u003c/h2>\n\u003cdiv class=\"wrap\">\u003ctable>\n\u003ctr>\u003cth>Ring (221 grooves)\u003c/th>\u003cth>mm\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>Pitch diameter\u003c/td>\u003ctd>140.693\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tooth tips diameter\u003c/td>\u003ctd>140.185\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Root diameter\u003c/td>\u003ctd>138.685\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Belt back diameter\u003c/td>\u003ctd>141.445\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Groove depth\u003c/td>\u003ctd>0.75\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Angle between grooves\u003c/td>\u003ctd>1.6290\u00b0\u003c/td>\u003c/tr>\n\u003ctr>\u003cth>Groove profile\u003c/th>\u003cth>mm\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>Ring tooth flat (b)\u003c/td>\u003ctd>0.40\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>R1 fillet\u003c/td>\u003ctd>0.15 (centre 0.80 from axis, 0.15 deep)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>R2 flank\u003c/td>\u003ctd>1.00 (centre 0.319 across axis, 0.115 above tips)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>R3 bottom arc\u003c/td>\u003ctd>0.555 (centre on axis, 0.195 deep)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>R1 and R2 meet\u003c/td>\u003ctd>0.654 from axis, 0.115 deep\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>R2 and R3 meet\u003c/td>\u003ctd>0.398 from axis, 0.582 deep\u003c/td>\u003c/tr>\n\u003ctr>\u003cth>Servo pulley (2GT, 36T)\u003c/th>\u003cth>mm\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>Pitch / tip diameter\u003c/td>\u003ctd>22.918 / 22.4\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Flange diameter\u003c/td>\u003ctd>25\u003c/td>\u003c/tr>\n\u003c/table>\u003c/div>\n\n\u003ch2>4. Notes for the builder\u003c/h2>\n\u003cul>\n\u003cli>Pattern the 221 grooves by angle (1.6290\u00b0), not by 2 mm along the surface.\u003c/li>\n\u003cli>The profile above is the exact belt tooth. Add clearance by offsetting the groove surface outward by about 0.05 to 0.1 mm, depending on how the part is made.\u003c/li>\n\u003cli>The ring\u2019s tooth flat is only 0.40 mm wide before clearance. It is fragile on a 0.4 mm FDM nozzle.\u003c/li>\n\u003cli>The belt\u2019s teeth face inward on both the ring and the pulley.\u003c/li>\n\u003c/ul>\n\u003c/main>\n\u003cscript>\nconst R=140.693/2,r=22.918/2,N=221,n=36,S=1,C1=[100,140],phi=30*Math.PI/180;\nconst f=(p)=>p.map(v=>v.toFixed(2)).join(\" \");\nfunction ticks(c,rad,cnt,len){let s=\"\";for(let i=0;i\u003ccnt;i++){const a=i*2*Math.PI/cnt,ca=Math.cos(a),sa=Math.sin(a);s+=\"M\"+f([c[0]+(rad-len)*ca,c[1]+(rad-len)*sa])+\"L\"+f([c[0]+rad*ca,c[1]+rad*sa]);}return s}\nfunction draw(){\nconst d=+document.getElementById(\"d\").value,b=Math.acos((R-r)/d);\nconst C2=[C1[0]+d*S*Math.cos(phi),C1[1]+d*S*Math.sin(phi)];\nconst P=(c,rad,a)=>[c[0]+rad*S*Math.cos(a),c[1]+rad*S*Math.sin(a)];\nconst a1=P(C1,R,phi+b),b1=P(C1,R,phi-b),a2=P(C2,r,phi+b),b2=P(C2,r,phi-b);\nconst belt=\"M\"+f(a1)+\"A\"+R*S+\" \"+R*S+\" 0 1 1 \"+f(b1)+\"L\"+f(b2)+\"A\"+r*S+\" \"+r*S+\" 0 0 1 \"+f(a2)+\"Z\";\ndocument.getElementById(\"top\").innerHTML=\n`\u003cpath d=\"${ticks(C1,R,N,3)}\" stroke=\"var(--mut)\" stroke-width=\".5\" fill=\"none\"/>\n\u003ccircle cx=\"${C1[0]}\" cy=\"${C1[1]}\" r=\"${R-4}\" fill=\"none\" stroke=\"var(--line)\"/>\n\u003cpath d=\"${ticks(C2,r,n,3)}\" stroke=\"var(--mut)\" stroke-width=\".5\" fill=\"none\"/>\n\u003cpath d=\"${belt}\" fill=\"none\" stroke=\"var(--teal)\" stroke-width=\"2.5\"/>\n\u003ccircle cx=\"${C2[0]}\" cy=\"${C2[1]}\" r=\"3\" fill=\"var(--fg)\"/>\n\u003ctext x=\"${C1[0]}\" y=\"${C1[1]-6}\" text-anchor=\"middle\">Ring\u003c/text>\u003ctext class=\"m\" x=\"${C1[0]}\" y=\"${C1[1]+10}\" text-anchor=\"middle\">221 teeth, \u00d8140.7\u003c/text>\n\u003ctext x=\"${C2[0]+18}\" y=\"${C2[1]+18}\">Servo pulley\u003c/text>\u003ctext class=\"m\" x=\"${C2[0]+18}\" y=\"${C2[1]+32}\">36 teeth, \u00d822.9\u003c/text>`;\nconst wr=Math.PI+2*Math.asin((R-r)/d),wp=2*b,L=2*Math.sqrt(d*d-(R-r)**2)+R*wr+r*wp;\nconst o=(id,t)=>document.getElementById(id).textContent=t;\no(\"o1\",d+\" mm\");o(\"o2\",L.toFixed(1)+\" mm\");o(\"o3\",(L/2).toFixed(1));o(\"o4\",(wr*180/Math.PI).toFixed(0)+\"\u00b0\");\no(\"o5\",(N*wr/2/Math.PI).toFixed(0));o(\"o6\",(n*wp/2/Math.PI).toFixed(1));}\ndocument.getElementById(\"d\").addEventListener(\"input\",draw);draw();\n\u003c/script>\u003c/body>\u003c/html>\n", "tube": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\u003ctitle>Slanted tube with rail collar\u003c/title>\n\u003cstyle>\n:root{--bg:#f4f4f2;--fg:#222;--card:#ffffffdd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#1c1c1e;--fg:#eee;--card:#2c2c2ecc}}\nhtml,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}\n#v{position:fixed;inset:0}\n#ui{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center}\nbutton{background:var(--card);color:var(--fg);border:1px solid #8884;border-radius:10px;padding:10px 14px;font-size:14px}\n#info{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));font-size:12px;opacity:.7}\n\u003c/style>\u003c/head>\u003cbody>\n\u003cdiv id=\"v\">\u003c/div>\u003cdiv id=\"info\">Drag: rotate \u00b7 Pinch/scroll: zoom \u00b7 Two-finger: pan (mm)\u003c/div>\n\u003cdiv id=\"ui\">\u003cbutton id=\"w\">Wireframe\u003c/button>\u003cbutton id=\"s\">Section cut\u003c/button>\u003cbutton id=\"r\">Reset view\u003c/button>\u003c/div>\n\u003cscript src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\">\u003c/script>\n\u003cscript src=\"https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js\">\u003c/script>\n\u003cscript>\nconst dark=matchMedia('(prefers-color-scheme: dark)').matches;\nconst sc=new THREE.Scene();sc.background=new THREE.Color(dark?0x1c1c1e:0xf4f4f2);\nconst cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,1,3000);\nconst ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(devicePixelRatio);ren.setSize(innerWidth,innerHeight);\nren.localClippingEnabled=true;\ndocument.getElementById('v').appendChild(ren.domElement);\n// Parameters (mm) \u2013 edit to match your drawings\nconst R=70,r=60,collarH=26,total=151,shift=125;\nconst pts=[],P=(a,b)=>pts.push(new THREE.Vector2(a,b));\nP(r,0);P(R,0);P(R,-4);P(71.5,-5);P(72.5,-7);P(71.5,-9);P(R,-10);\nP(R,-17);P(71.5,-18);P(72.5,-20.5);P(71.5,-23);P(R,-24);P(R,-collarH);\nfor(let y=-collarH-12;y>-total;y-=12)P(R,y);P(R,-total);P(r,-total);\nfor(let y=-total+12;y\u003c-collarH;y+=12)P(r,y);P(r,-collarH);P(r,0);\nconst g=new THREE.LatheGeometry(pts,128);\nconst pos=g.attributes.position,k=shift/(total-collarH);\nfor(let i=0;i\u003cpos.count;i++){const y=pos.getY(i);if(y\u003c-collarH)pos.setX(i,pos.getX(i)-(-collarH-y)*k);}\ng.computeVertexNormals();\nconst clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);\nconst mat=new THREE.MeshStandardMaterial({color:0x8a9bb0,metalness:.4,roughness:.45,side:THREE.DoubleSide,clippingPlanes:[]});\nconst m=new THREE.Mesh(g,mat);sc.add(m);\nsc.add(new THREE.HemisphereLight(0xffffff,0x555566,.9));\nconst d=new THREE.DirectionalLight(0xffffff,.8);d.position.set(200,300,250);sc.add(d);\nsc.add(new THREE.AxesHelper(40));\nconst ctr=new THREE.Vector3(-60,-75,0);\nconst ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;\nfunction reset(){cam.position.set(280,60,380);ctl.target.copy(ctr);ctl.update();}reset();\nw.onclick=()=>mat.wireframe=!mat.wireframe;\nr_=document.getElementById('r');r_.onclick=reset;\nlet cut=false;s.onclick=()=>{cut=!cut;mat.clippingPlanes=cut?[clip]:[];};\naddEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});\n(function a(){requestAnimationFrame(a);ctl.update();ren.render(sc,cam);})();\n\u003c/script>\u003c/body>\u003c/html>\n"}</script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var db = null, assets = null, canWrite = false;
+  var designs = [], parts = [], prices = [];
+  var selected = null, filter = "All", pendingDel = null;
+  var TABS = ["preview", "circuit", "models", "mechanism", "prices"];
+
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === "text") e.textContent = attrs[k];
+      else if (k === "class") e.className = attrs[k];
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function fail(e) {
+    var n = $("#err"); n.hidden = false;
+    n.textContent = "Save failed. " + ((e && e.message) ? e.message : "You may not have edit access.");
+  }
+  function run(p) { try { return Promise.resolve(p).catch(fail); } catch (e) { fail(e); } }
+
+  /* ---------- theme ---------- */
+  function setTheme(t) {
+    var r = document.documentElement;
+    if (t === "system") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === t)); });
+    try { localStorage.setItem("ocop-theme", t); } catch (e) {}
+  }
+  document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.themeSet); }); });
+  try { var st = localStorage.getItem("ocop-theme"); if (st) setTheme(st); } catch (e) {}
+
+
+  /* ---------- models (project visualisations) ---------- */
+  var MD = JSON.parse($("#models-data").textContent);
+  var MODELS = [
+    { id: "tube", title: "3D model: slanted tube with rail collar", url: "https://claude.ai/artifact/94gJh7ZsreRtbSDYz7bn8k" },
+    { id: "collar", title: "Belt-driven collar on V-groove rails", url: "https://claude.ai/artifact/FLJvkfqxKhmYZ8B1MVtGJg" },
+    { id: "ring", title: "GT2 drive ring: dimensions and belt calculator", url: "https://claude.ai/artifact/R1wBkHCpQeZ7AmSwaWuqHz" }
+  ];
+  var curModel = null;
+  function pickModel(id) {
+    var m = MODELS.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    curModel = id;
+    $("#mframe").title = m.title; $("#mframe").srcdoc = MD[id];
+    $("#morig").href = m.url;
+    var f = $("#mfilters"); f.textContent = "";
+    MODELS.forEach(function (x) { f.appendChild(h("button", { class: "chip", type: "button", text: x.title, "aria-pressed": String(x.id === id), onclick: function () { pickModel(x.id); } })); });
+  }
+
+  /* ---------- tabs ---------- */
+  function showTab() {
+    var t = location.hash.slice(1); if (TABS.indexOf(t) < 0) t = "preview";
+    TABS.forEach(function (n) { $("#" + n).hidden = n !== t; });
+    if (t === "models" && !curModel) pickModel("tube");
+    document.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === t)); });
+  }
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { location.hash = b.dataset.tab; }); });
+  window.addEventListener("hashchange", showTab);
+
+  /* ---------- editing guard: do not re-render while typing ---------- */
+  var dirty = {};
+  function editing(root) { var a = document.activeElement; return a && root.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName); }
+  function guard(name, root, fn) {
+    if (editing(root)) { dirty[name] = fn; return; }
+    delete dirty[name]; fn();
+  }
+  document.addEventListener("focusout", function () {
+    setTimeout(function () { Object.keys(dirty).forEach(function (k) { var f = dirty[k]; if (f) { var r = k === "mech" ? $("#mechanism") : k === "price" ? $("#prices") : $("#" + k); if (!editing(r)) { delete dirty[k]; f(); } } }); }, 0);
+  });
+
+  /* ---------- delete confirm (in page) ---------- */
+  function delBtn(key, doDelete) {
+    if (!canWrite) return null;
+    if (pendingDel === key) {
+      return h("span", {}, [
+        h("button", { class: "link", type: "button", text: "Confirm delete", onclick: function () { pendingDel = null; run(doDelete()); } }),
+        h("button", { class: "link", type: "button", text: "Cancel", onclick: function () { pendingDel = null; renderAll(); } })
+      ]);
+    }
+    return h("button", { class: "link", type: "button", text: "Delete", onclick: function () { pendingDel = key; renderAll(); } });
+  }
+
+  /* ---------- design galleries (preview, circuit) ---------- */
+  var LABEL = { preview: "Preview design", circuit: "Circuit design" };
+  function buildGallery(kind) {
+    var root = $("#" + kind);
+    var add = h("div", { class: "add", hidden: !assets });
+    var title = h("input", { type: "text", id: kind + "-t" });
+    var file = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/svg+xml,application/pdf", id: kind + "-f" });
+    var go = h("button", { class: "btn primary", type: "button", text: "Upload" });
+    add.appendChild(h("div", {}, [h("label", { class: "f", for: kind + "-t", text: "Title" }), title]));
+    add.appendChild(h("div", { style: "grid-column:1/-1" }, [h("label", { class: "f", for: kind + "-f", text: "Image (PNG, JPEG, WebP, SVG, PDF)" }), file]));
+    add.appendChild(go);
+    add.style.gridTemplateColumns = "1fr";
+    go.addEventListener("click", function () {
+      var f = file.files && file.files[0]; if (!f) { fail({ message: "Choose a file first." }); return; }
+      go.disabled = true;
+      assets.upload(f).then(function (a) {
+        return db.collection("designs").add({ kind: kind, title: title.value.trim(), assetId: a.id, type: f.type, order: Date.now() });
+      }).then(function () { title.value = ""; file.value = ""; }).catch(fail).then(function () { go.disabled = false; });
+    });
+    var list = h("div", { id: kind + "-list" });
+    root.appendChild(h("div", { class: "head" }, [h("h2", { text: LABEL[kind] })]));
+    root.appendChild(add);
+    root.appendChild(list);
+    root._add = add;
+  }
+  function renderGallery(kind) {
+    var root = $("#" + kind), list = $("#" + kind + "-list");
+    guard(kind, root, function () {
+      root._add.hidden = !assets;
+      list.textContent = "";
+      var rows = designs.filter(function (d) { return d.kind === kind; });
+      if (!rows.length) {
+        list.appendChild(h("div", { class: "empty", text: assets ? "No images yet. Upload one above." : "No images yet. Only editors can upload images." }));
+        return;
+      }
+      var grid = h("div", { class: "grid" });
+      rows.forEach(function (d) {
+        var isPdf = d.type === "application/pdf";
+        var media = isPdf
+          ? h("a", { class: "link", href: "/_blob/" + d.assetId, target: "_blank", rel: "noopener", text: "Open PDF" })
+          : h("img", { src: "/_blob/" + d.assetId, alt: d.title || LABEL[kind], loading: "lazy", onclick: function () { var lb = $("#lightbox"); $("img", lb).src = "/_blob/" + d.assetId; lb.hidden = false; } });
+        var t = h("input", { type: "text", value: d.title || "", "aria-label": "Title", disabled: !canWrite });
+        t.addEventListener("change", function () { run(db.doc("designs/" + d.id).update({ title: t.value.trim() })); });
+        grid.appendChild(h("div", { class: "card" }, [media, h("div", { class: "body" }, [t, delBtn("d" + d.id, function () { return db.doc("designs/" + d.id).delete(); })])]));
+      });
+      list.appendChild(grid);
+    });
+  }
+  $("#lbClose").addEventListener("click", function () { $("#lightbox").hidden = true; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("#lightbox").hidden = true; });
+
+  /* ---------- mechanism ---------- */
+  function renderMech() {
+    var root = $("#mechanism");
+    guard("mech", root, function () {
+      var types = [];
+      parts.forEach(function (p) { var t = p.type || "Untyped"; if (types.indexOf(t) < 0) types.push(t); });
+      if (filter !== "All" && types.indexOf(filter) < 0) filter = "All";
+      var f = $("#filters"); f.textContent = "";
+      if (types.length) {
+        ["All"].concat(types).forEach(function (t) {
+          f.appendChild(h("button", { class: "chip", type: "button", text: t, "aria-pressed": String(t === filter), onclick: function () { filter = t; renderMech(); } }));
+        });
+      }
+      var list = $("#plist"); list.textContent = "";
+      var vis = parts.filter(function (p) { return filter === "All" || (p.type || "Untyped") === filter; });
+      if (!parts.length) list.appendChild(h("div", { class: "empty", text: "No parts yet. Add a part, give it a type such as Camera or Motor with belt, and describe what it does." }));
+      var shown = filter === "All" ? types : [filter];
+      shown.forEach(function (t) {
+        var g = vis.filter(function (p) { return (p.type || "Untyped") === t; });
+        if (!g.length) return;
+        list.appendChild(h("div", { class: "group-title", text: t }));
+        g.forEach(function (p) {
+          list.appendChild(h("button", { class: "pbtn", type: "button", "aria-current": String(p.id === selected), text: p.name || "Untitled part", onclick: function () { selected = p.id; renderMech(); } }));
+        });
+      });
+      var det = $("#pdetail"); det.textContent = "";
+      var p = parts.filter(function (x) { return x.id === selected; })[0];
+      if (!p) { if (parts.length) det.appendChild(h("div", { class: "empty", text: "Select a part to see how it works." })); return; }
+      function field(label, id, el) { return h("div", {}, [h("label", { class: "f", for: id, text: label }), el]); }
+      var name = h("input", { type: "text", id: "pn", value: p.name || "", disabled: !canWrite });
+      var type = h("input", { type: "text", id: "pt", value: p.type || "", list: "types", disabled: !canWrite });
+      var dl = h("datalist", { id: "types" }, ["Camera", "Motor with belt"].concat(types.filter(function (t) { return t !== "Untyped" && t !== "Camera" && t !== "Motor with belt"; })).map(function (t) { return h("option", { value: t }); }));
+      var desc = h("textarea", { id: "pd", disabled: !canWrite }); desc.value = p.description || "";
+      [[name, "name"], [type, "type"], [desc, "description"]].forEach(function (x) {
+        x[0].addEventListener("change", function () { var o = {}; o[x[1]] = x[0].value.trim(); run(db.doc("parts/" + p.id).update(o)); });
+      });
+      det.appendChild(h("div", { class: "detail" }, [
+        h("div", { class: "row2" }, [field("Part name", "pn", name), field("Type", "pt", type)]), dl,
+        field("What it does and how it connects", "pd", desc),
+        h("div", {}, [delBtn("p" + p.id, function () { selected = null; return db.doc("parts/" + p.id).delete(); })])
+      ]));
+    });
+  }
+  $("#addPart").addEventListener("click", function () {
+    if (!canWrite) { fail({ message: "Sign in with edit access to add parts." }); return; }
+    run(db.collection("parts").add({ name: "", type: filter === "All" || filter === "Untyped" ? "" : filter, description: "", order: Date.now() }).then(function (r) { selected = r.id; filter = "All"; }));
+  });
+
+  /* ---------- prices ---------- */
+  function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  function renderPrices() {
+    var root = $("#prices");
+    guard("price", root, function () {
+      var box = $("#ptable"); box.textContent = "";
+      if (!prices.length) { box.appendChild(h("div", { class: "empty", text: "No items yet. Add a row for each item you need to buy." })); return; }
+      var cols = [["item", "Item", false], ["price", "Price", true], ["currency", "Currency", false], ["note", "Note", false]];
+      var tr = h("tr", {}, cols.map(function (c) { return h("th", { class: c[2] ? "r" : "", text: c[1] }); }));
+      tr.appendChild(h("th", { text: "" }));
+      var tb = h("tbody");
+      prices.forEach(function (r) {
+        var row = h("tr");
+        cols.forEach(function (c) {
+          var inp = h("input", { type: c[2] ? "number" : "text", step: c[2] ? "0.01" : null, min: c[2] ? "0" : null, "aria-label": c[1], class: c[2] ? "r" : "", value: r[c[0]] == null ? "" : r[c[0]], disabled: !canWrite });
+          inp.addEventListener("change", function () {
+            var v = c[2] ? parseFloat(inp.value) : inp.value.trim(); if (c[2] && isNaN(v)) v = 0;
+            var o = {}; o[c[0]] = v; run(db.doc("prices/" + r.id).update(o));
+          });
+          row.appendChild(h("td", { class: c[2] ? "r" : "", "data-l": c[1] }, [inp]));
+        });
+        row.appendChild(h("td", { class: "act" }, [delBtn("r" + r.id, function () { return db.doc("prices/" + r.id).delete(); })]));
+        tb.appendChild(row);
+      });
+      var totals = {};
+      prices.forEach(function (r) { var c = (r.currency || "").trim() || "No currency"; totals[c] = (totals[c] || 0) + (Number(r.price) || 0); });
+      var tf = h("tfoot"), trf = h("tr");
+      trf.appendChild(h("td", { colspan: "5", text: "Total: " + Object.keys(totals).map(function (c) { return money(totals[c]) + " " + c; }).join(" + ") }));
+      tf.appendChild(trf);
+      box.appendChild(h("div", { style: "overflow-x:auto" }, [h("table", {}, [h("thead", {}, [tr]), tb, tf])]));
+    });
+  }
+  $("#addPrice").addEventListener("click", function () {
+    if (!canWrite) { fail({ message: "Sign in with edit access to add rows." }); return; }
+    run(db.collection("prices").add({ item: "", price: 0, currency: "", note: "", order: Date.now() }));
+  });
+
+  function renderAll() { renderGallery("preview"); renderGallery("circuit"); renderMech(); renderPrices(); }
+  function snap(s) { var a = []; s.docs.forEach(function (d) { var o = d.data() || {}; o.id = d.id; a.push(o); }); return a; }
+
+  /* ---------- init ---------- */
+  buildGallery("preview"); buildGallery("circuit");
+  showTab(); renderAll();
+  (async function () {
+    var t = setTimeout(function () { $("#ro").hidden = false; }, 10000);
+    try { db = await claude.use("db"); assets = await claude.use("assets"); } catch (e) { db = null; }
+    clearTimeout(t);
+    if (!db) { $("#ro").hidden = false; return; }
+    canWrite = true;
+    db.collection("designs").orderBy("order").onSnapshot(function (s) { designs = snap(s); renderGallery("preview"); renderGallery("circuit"); }, fail);
+    db.collection("parts").orderBy("order").onSnapshot(function (s) { parts = snap(s); renderMech(); }, fail);
+    db.collection("prices").orderBy("order").onSnapshot(function (s) { prices = snap(s); renderPrices(); }, fail);
+    renderAll();
+  })();
+})();
+</script>
+</body>
+</html>
